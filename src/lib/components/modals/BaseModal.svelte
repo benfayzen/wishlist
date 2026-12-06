@@ -28,6 +28,7 @@
     import ModalBackdrop from "./parts/ModalBackdrop.svelte";
     import ModalContent from "./parts/ModalContent.svelte";
     import type { ClassValue } from "svelte/elements";
+    import SafeHTML from "../SafeHTML.svelte";
 
     let {
         trigger,
@@ -64,7 +65,7 @@
                 </div>
                 <Dialog.Description class="m3-dialog-description">
                     {#if typeof description === "string"}
-                        {@html description}
+                        <SafeHTML html={description} />
                     {:else}
                         {@render description()}
                     {/if}
