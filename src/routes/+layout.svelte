@@ -17,7 +17,6 @@
     import { setFormatter, setLocale } from "$lib/i18n";
     import { themeStyleTag } from "$lib/theme";
     import Toaster from "$lib/components/toaster/Toaster.svelte";
-    import SafeHTML from "$lib/components/SafeHTML.svelte";
 
     const { data, children }: LayoutProps = $props();
 
@@ -194,6 +193,6 @@
 <Toaster />
 
 <svelte:head>
-    <SafeHTML html={webManifestLink}></SafeHTML>
+    {@html webManifestLink}
     {@html contextTheme}
 </svelte:head>
