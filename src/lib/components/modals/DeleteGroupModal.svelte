@@ -6,6 +6,7 @@
     import ConfirmModal from "./ConfirmModal.svelte";
     import { page } from "$app/state";
     import { Role } from "$lib/schema";
+    import SafeHTML from "../SafeHTML.svelte";
 
     interface Props {
         groupId: string;
@@ -41,7 +42,7 @@
             <button {...props} class="m3-danger m3-button w-fit">{$t("admin.delete-group-title")}</button>
         {/snippet}
         {#snippet description()}
-            {@html $t("admin.delete-group-message")}
+            <SafeHTML html={$t("admin.delete-group-message")}></SafeHTML>
         {/snippet}
     </ConfirmModal>
 {/if}
